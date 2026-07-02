@@ -11,7 +11,19 @@
     /* Landing only */
     body { overflow-x: hidden; }
 
-    .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 100px 20px; position: relative; overflow: hidden; min-height: 600px; display: flex; align-items: center; }
+    .hero {
+        background-image: linear-gradient(rgba(8, 36, 76, 0.58), rgba(9, 44, 87, 0.52)), url('{{ asset('image/bg.png') }}');
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        color: white;
+        padding: 100px 20px;
+        position: relative;
+        overflow: hidden;
+        min-height: 600px;
+        display: flex;
+        align-items: center;
+    }
     .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom; background-size: cover; }
     .feature-card { border: none; border-radius: 20px; padding: 30px; height: 100%; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; }
     .feature-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
@@ -86,13 +98,13 @@
     <div class="container" style="position: relative; z-index: 1;">
         <div class="row align-items-center justify-content-center">
             <div class="col-lg-6 col-md-8 mb-5 mb-lg-0" style="padding-left: 40px;">
-                <h1 style="font-size: 3.2rem; font-weight: 800; margin-bottom: 20px; line-height: 1.2;">
+                <h1 style="font-size: 3.2rem; font-weight: 800; margin-bottom: 20px; line-height: 1.2; text-align: center;s">
                     CTM<br><span style="color: #fbbf24;">Cloud Ticketing Manufacturing</span>
                 </h1>
-                <p style="font-size: 1.15rem; margin-bottom: 28px; opacity: 0.95; line-height: 1.8;">
+                <p style="font-size: 1.15rem; margin-bottom: 28px; opacity: 0.95; line-height: 1.8; text-align:center;">
                     Platform ticketing untuk kebutuhan manufacturing: cepat, terstruktur, dan mudah dipantau.
                 </p>
-                <div class="d-flex flex-wrap gap-3">
+                <div class="d-flex flex-wrap gap-3" style="align-items: center; justify-content: center;">
                     @guest
                         <a href="{{ route('register') }}" class="btn btn-light btn-lg btn-modern">
                             <i class="fa-solid fa-rocket me-2"></i>Mulai Registrasi
@@ -107,15 +119,7 @@
                     @endguest
                 </div>
             </div>
-            <div class="col-lg-6">
-                <div class="text-center">
-                    <div class="ctm-logo">
-                        <div class="mark">CTM</div>
-                        <div class="name">CTM</div>
-                        <div class="tag">Cloud Ticketing Manufacturing</div>
-                    </div>
-                </div>
-            </div>
+            <!-- CTM logo column removed -->
         </div>
     </div>
 </div>
@@ -213,7 +217,7 @@
 </div>
 
 {{-- Stats Section --}}
-<div class="container-fluid px-0" style="background: #f8fafc; padding: 60px 20px; margin: 60px 0;">
+<div class="container-fluid px-0" style="background: #f8fafc url('{{ asset('image/bg.png') }}') center/cover no-repeat; padding: 60px 20px; margin: 60px 0;">
     <div class="container">
         <div class="row g-4">
             <div class="col-md-3 col-6">

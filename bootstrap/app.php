@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Dev tunnels/reverse proxies must be trusted so URL generation uses forwarded HTTPS scheme.
+        $middleware->trustProxies(at: '*');
+
         // Note: API routes skip CSRF by default in Laravel 12
         // No special configuration needed for api.php routes
 
